@@ -24,6 +24,7 @@ async def conflict_handler(request: Request, exc: ConflictError):
 async def invalid_input_handler(request: Request, exc: InvalidInputError):
     return JSONResponse(status_code=400, content={"detail": str(exc)})
 
+
 @app.exception_handler(UnauthorizedError)
 async def unauthorized_handler(request: Request, exc: UnauthorizedError):
     return JSONResponse(

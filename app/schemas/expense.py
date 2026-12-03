@@ -18,6 +18,7 @@ class Expense(ExpenseCreate):
     id: int
     user_id: int
 
+
 class ExpenseSummary(BaseModel):
     number_of_expenses: int
     sum_of_expenses: Decimal

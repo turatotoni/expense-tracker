@@ -13,7 +13,7 @@ class CategoryService:
             return self.repo.add(user_id, name)
         except IntegrityError:
             self.repo.rollback()
-            raise ConflictError("Category already exists")
+            raise ConflictError("Category already exists") from None
 
     def list_for_user(self, user_id: int):
         return self.repo.list_for_user(user_id)

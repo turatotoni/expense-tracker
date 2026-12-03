@@ -14,7 +14,7 @@ class AuthService:
             return self.users.add(email.lower(), hash_password(password))
         except IntegrityError:
             self.users.rollback()
-            raise ConflictError("Email already registered")
+            raise ConflictError("Email already registered") from None
 
     def login(self, email: str, password: str) -> str:
         user = self.users.get_by_email(email.lower())
