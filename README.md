@@ -1,3 +1,4 @@
+![CI](https://github.com/turatotoni/expense-tracker/actions/workflows/ci.yml/badge.svg)
 # Expense Tracker API
 
 Backend sustav za praćenje osobnih troškova, izgrađen u Pythonu (FastAPI) s PostgreSQL bazom.
@@ -65,6 +66,15 @@ Treba zasebna baza `expense_tracker_test` i `TEST_DATABASE_URL` u `.env`.
 pytest -v
 pytest --cov=app --cov-report=term-missing
 ```
+
+## Razvoj
+
+```bash
+pip install -r requirements-dev.txt
+pre-commit install
+```
+
+Prije commita automatski se pokreće ruff. CI na svaki push pokreće lint, testove i gradi Docker image.
 
 ## Shema baze
 
