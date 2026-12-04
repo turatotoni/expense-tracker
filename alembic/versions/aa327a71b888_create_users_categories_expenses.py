@@ -1,7 +1,7 @@
 """create users, categories, expenses
 
 Revision ID: aa327a71b888
-Revises: 
+Revises:
 Create Date: 2026-11-07 19:24:10.141508
 
 """
