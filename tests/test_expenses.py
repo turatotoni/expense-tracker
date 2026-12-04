@@ -10,6 +10,7 @@ def create_expense(client, headers, category_id, amount="45.30", spent_on="2026-
         headers=headers,
     )
 
+
 def test_create_expense(client, auth_headers):
     cat_id = create_category(client, auth_headers)
 
@@ -18,7 +19,7 @@ def test_create_expense(client, auth_headers):
     assert response.status_code == 201
     data = response.json()
     assert data["amount"] == "45.30"
-    assert data["currency"] == "EUR"        # default
+    assert data["currency"] == "EUR"  # default
     assert data["category_id"] == cat_id
 
 
@@ -75,6 +76,7 @@ def test_delete_expense(client, auth_headers):
 
     assert client.get(f"/expenses/{expense_id}", headers=auth_headers).status_code == 404
 
+
 def test_list_filter_by_category(client, auth_headers):
     hrana = create_category(client, auth_headers, "Hrana")
     prijevoz = create_category(client, auth_headers, "Prijevoz")
@@ -110,6 +112,7 @@ def test_summary(client, auth_headers):
     data = response.json()
     assert data["number_of_expenses"] == 2
     assert float(data["sum_of_expenses"]) == 30.75
+
 
 def test_user_cannot_see_other_users_expenses(client, auth_headers, other_auth_headers):
     cat_id = create_category(client, auth_headers)

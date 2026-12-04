@@ -43,6 +43,7 @@ def client(db_session):
         yield c
     app.dependency_overrides.clear()
 
+
 def make_auth_headers(client, email: str, password: str = "lozinka123") -> dict:
     client.post("/auth/register", json={"email": email, "password": password})
     response = client.post("/auth/login", data={"username": email, "password": password})

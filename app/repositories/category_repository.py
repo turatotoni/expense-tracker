@@ -11,7 +11,7 @@ class CategoryRepository:
     def add(self, user_id: int, name: str) -> Category:
         category = Category(user_id=user_id, name=name)
         self.db.add(category)
-        self.db.commit()          # IntegrityError se propušta service sloju
+        self.db.commit()  # IntegrityError se propušta service sloju
         self.db.refresh(category)
         return category
 

@@ -55,4 +55,3 @@ GROUP BY c.name;
 SELECT user_id, MAX(amount) AS max_amount
 FROM expenses
 GROUP BY user_id;
-

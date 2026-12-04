@@ -72,4 +72,4 @@ pytest --cov=app --cov-report=term-missing
 
 ## Autor
 
-[Tonino Turato] 
+[Tonino Turato]
