@@ -16,3 +16,7 @@ class InvalidInputError(AppError):
 
 class UnauthorizedError(AppError):
     pass
+
+
+class ExternalServiceError(AppError):
+    pass
