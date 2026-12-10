@@ -2,6 +2,8 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 
+from app.clients.exchange_rates import ExchangeRateClient
+from app.config import settings
 from app.database import get_db
 from app.models.user import User
 from app.repositories.category_repository import CategoryRepository
@@ -13,6 +15,10 @@ from app.services.category_service import CategoryService
 from app.services.expense_service import ExpenseService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+
+
+def get_rate_client() -> ExchangeRateClient:
+    return ExchangeRateClient(settings.exchange_api_url)
 
 
 def get_current_user_id(

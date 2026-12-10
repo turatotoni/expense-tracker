@@ -1,13 +1,20 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.exceptions import ConflictError, InvalidInputError, NotFoundError, UnauthorizedError
-from app.routers import auth, categories, expenses
+from app.exceptions import (
+    ConflictError,
+    ExternalServiceError,
+    InvalidInputError,
+    NotFoundError,
+    UnauthorizedError,
+)
+from app.routers import auth, categories, expenses, rates
 
 app = FastAPI(title="Expense Tracker API", version="0.4.0")
 app.include_router(auth.router)
 app.include_router(categories.router)
 app.include_router(expenses.router)
+app.include_router(rates.router)
 
 
 @app.exception_handler(NotFoundError)
@@ -32,6 +39,11 @@ async def unauthorized_handler(request: Request, exc: UnauthorizedError):
         content={"detail": str(exc)},
         headers={"WWW-Authenticate": "Bearer"},
     )
+
+
+@app.exception_handler(ExternalServiceError)
+async def external_service_handler(request: Request, exc: ExternalServiceError):
+    return JSONResponse(status_code=502, content={"detail": str(exc)})
 
 
 @app.get("/health")
